@@ -264,13 +264,13 @@ fig, ax = plt.subplots(2, 2, figsize=(13, 10))
 ax[0, 0].imshow(img_base, cmap="gray")
 ax[0, 0].set_title("MRI Original (TE = 10 ms) + ROIs")
 ax[0, 0].add_patch(
-    plt.Rectangle((55, 7), 10, 10, edgecolor="cyan", facecolor="none", lw=1.5) #ROI Pericarpio
+    plt.Rectangle((55, 7), 10, 10, edgecolor="purple", facecolor="none", lw=1.5) #ROI Pericarpio
 )
 ax[0, 0].add_patch(
-    plt.Rectangle((53, 22), 8, 8, edgecolor="lime", facecolor="none", lw=1.5) #ROI Gel de semillas
+    plt.Rectangle((53, 22), 8, 8, edgecolor="forestgreen", facecolor="none", lw=1.5) #ROI Gel de semillas
 )
 ax[0, 0].add_patch(
-    plt.Rectangle((58, 63), 10, 10, edgecolor="yellow", facecolor="none", lw=1.5) #ROI Placenta
+    plt.Rectangle((58, 63), 10, 10, edgecolor="red", facecolor="none", lw=1.5) #ROI Placenta
 )
 ax[0, 0].contour(
     mascara_agua, levels=[0.5], colors="blue", linewidths=1.5
@@ -283,18 +283,24 @@ te_fino = np.linspace(10, 320, 200)
 norm = curva_agua[0]
 
 ax[1, 0].plot(
-    tiempos_eco, curva_agua / norm, "bo", markersize=4, label="Gotas de Agua"
+    tiempos_eco, curva_agua / norm,
+    "bo",
+    color="blue",
+    markersize=4,
+    label="Gotas de Agua"
 )
 ax[1, 0].plot(
     te_fino,
     modelo_t2(te_fino, *params_agua) / norm,
     "b-",
+    color="blue",
     label=f"Agua ($T_2$={params_agua[1]:.1f} ms)",
 )
 ax[1, 0].plot(
     tiempos_eco,
     roi_gel_semillas / norm,
     "go",
+    color="forestgreen",
     markersize=4,
     label="Gel Semillas",
 )
@@ -302,12 +308,14 @@ ax[1, 0].plot(
     te_fino,
     modelo_t2(te_fino, *params_gel) / norm,
     "g-",
+    color="forestgreen",
     label=f"Gel ($T_2$={params_gel[1]:.1f} ms)",
 )
 ax[1, 0].plot(
     tiempos_eco,
     roi_pericarpio / norm,
     "co",
+    color="purple",
     markersize=4,
     label="Pericarpio",
 )
@@ -315,15 +323,22 @@ ax[1, 0].plot(
     te_fino,
     modelo_t2(te_fino, *params_pericarpio) / norm,
     "c-",
+    color="purple",
     label=f"Pericarpio ($T_2$={params_pericarpio[1]:.1f} ms)",
 )
 ax[1, 0].plot(
-    tiempos_eco, roi_placenta / norm, "yo", markersize=4, label="Placenta"
+    tiempos_eco,
+    roi_placenta / norm,
+    "yo",
+    color="red",
+    markersize=4,
+    label="Placenta"
 )
 ax[1, 0].plot(
     te_fino,
     modelo_t2(te_fino, *params_placenta) / norm,
     "y-",
+    color="red",
     label=f"Placenta ($T_2$={params_placenta[1]:.1f} ms)",
 )
 ax[1, 0].set_title("Decaimiento $T_2$ Calibrado al Agua")
