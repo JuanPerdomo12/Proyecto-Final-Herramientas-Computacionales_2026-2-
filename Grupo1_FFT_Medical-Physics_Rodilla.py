@@ -69,9 +69,6 @@ with h5py.File(ruta_archivo, "r") as f:
   #arreglo de ceros complejo
   kspace = np.zeros((max_slice, num_canales, dim_y, enc_x), dtype=np.complex64)
 
-
-  print("Espacio-k")
-
   #recorre cada adquisicion
   for i in range(total_acqs):
     h = heads[i]
@@ -97,7 +94,6 @@ with h5py.File(ruta_archivo, "r") as f:
       #la line compleja en su corte, en la fila e1 centrada en x
       kspace[sl, :, e1, start_x : start_x + n_samples] = complex_data
 
-print("Transformada Inversa de Fourier")
 #aplica la trasnformada usando fft
 img_canales = np.fft.ifftshift(kspace, axes=(-2, -1))
 img_canales = np.fft.ifft2(img_canales, axes=(-2, -1))
@@ -115,7 +111,6 @@ if crop_y > 0:
   img_rss = img_rss[:, crop_y : crop_y + rec_y]
 
 os.makedirs(carpeta_salida, exist_ok=True)
-print(f"Guardando {max_slice} cortes en la carpeta '{carpeta_salida}/'...")
 
 #percentil numero 99.5 para limite del brillo
 vmax_global = np.percentile(img_rss, 99.5)
@@ -131,5 +126,3 @@ for s in range(max_slice):
   #imagen en escala de grises
   plt.imsave(ruta_img, corte, cmap="gray", vmin=0, vmax=vmax_global)
   guardados += 1
-
-print(f"Se guardaron {guardados} imágenes en '{carpeta_salida}/'.")
